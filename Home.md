@@ -1,1 +1,12 @@
-Welcome to the grpc-jexpress wiki!
+### grpc-jexpress
+
+Productivity extensions to grpc-java, called GJEX - for Grpc Java Express.
+
+Provides the following list of features:
+* Transparent gRPC runtime startup alongwith Jetty for dashboard/administration
+* Guice module support to integrate gRPC service implementations with the gRPC runtime
+* Metrics support - e.g. @Timed annotations to publish to JMX
+* YAML based configuration support for gRPC service implementations
+* Component Lifecycle (Start(), Stop()) support via Service interface
+ 
+More details on example use and design are detailed in relevant pages of this wiki. 
