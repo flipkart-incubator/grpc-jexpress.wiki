@@ -13,8 +13,7 @@ private Integer age;
 public HelloBean() {
 }
 ```
-
-[Complete Source]((https://github.com/flipkart-incubator/grpc-jexpress/blob/master/examples/src/main/java/com/flipkart/gjex/examples/helloworld/bean/HelloBean.java))
+[Complete Source](https://github.com/flipkart-incubator/grpc-jexpress/blob/master/examples/src/main/java/com/flipkart/gjex/examples/helloworld/bean/HelloBean.java)
 
 #### Method argument Validations
 Method arguments can be validated like below:
