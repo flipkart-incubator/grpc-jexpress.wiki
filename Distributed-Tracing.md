@@ -9,8 +9,8 @@ See [GreeterService](https://github.com/flipkart-incubator/grpc-jexpress/blob/ma
 
 Follow these steps to add Tracing to GJEX methods:
 * Add `@Traced` annotation to public methods of any class that is either directly instantiated via the service's Guice bundle - e.g. [HelloWorldModule](https://github.com/flipkart-incubator/grpc-jexpress/blob/master/examples/src/main/java/com/flipkart/gjex/examples/helloworld/guice/HelloWorldModule.java) or instantiated via injection in referenced classes.
-* * `@Traced` may be provided additional attribute like `withSamplingRate=0.5f` to indicate sampling at 50% of requests at granularity of 100 request blocks.
-* * `@Traced` may be provided additional attribute like `withTracingSampler=AllWhitelistTracingSampler.class` to indicate global Tracing on-off overrides. Note that this is currently interpreted only for gRPC Service classes i.e. sub-types of `BindableService` 
+    * `@Traced` may be provided additional attribute like `withSamplingRate=0.5f` to indicate sampling at 50% of requests at granularity of 100 request blocks.
+    * `@Traced` may be provided additional attribute like `withTracingSampler=AllWhitelistTracingSampler.class` to indicate global Tracing on-off overrides. Note that this is currently interpreted only for gRPC Service classes i.e. sub-types of `BindableService` 
 * [Run OpenZipkin](https://zipkin.io/pages/quickstart.html)
 * Edit [GJEX Configuration](https://github.com/flipkart-incubator/grpc-jexpress/blob/master/runtime/src/main/resources/packaged/configuration.yml) if required to update host and port of Zipkin collector you are running.
 * Run your service via GJEX. You will be able to see traces like below:
