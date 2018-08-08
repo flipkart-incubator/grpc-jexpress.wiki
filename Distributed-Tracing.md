@@ -21,5 +21,7 @@ Follow these steps to add Tracing to GJEX methods:
     ```
 * [Run OpenZipkin](https://zipkin.io/pages/quickstart.html) or [Run Jaeger with Zipkin compatible endpoint](https://www.jaegertracing.io/docs/getting-started/)
 * Edit [GJEX Configuration](https://github.com/flipkart-incubator/grpc-jexpress/blob/master/runtime/src/main/resources/packaged/configuration.yml) if required to update host and port of Zipkin collector you are running.
-* Run your service via GJEX. You will be able to see traces like below:
+* Run your service via GJEX. You will be able to see traces like below in Zipkin:
 <img src="https://github.com/flipkart-incubator/grpc-jexpress/raw/master/docs/Tracing-sample.png">
+And in Jaeger as below (see Span with "Request" Tag):
+<img src="https://github.com/flipkart-incubator/grpc-jexpress/raw/master/docs/Tracing-sample-Jaeger-with-tags.png">
