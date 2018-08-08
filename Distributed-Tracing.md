@@ -12,13 +12,11 @@ Follow these steps to add Tracing to GJEX methods:
     * `@Traced` may be provided additional attribute like `withSamplingRate=0.5f` to indicate sampling at 50% of requests at granularity of 100 request blocks.
     * `@Traced` may be provided additional attribute like `withTracingSampler=AllWhitelistTracingSampler.class` to indicate global Tracing on-off overrides. Note that this is currently interpreted only for gRPC Service classes i.e. sub-types of `BindableService` 
     * Additional information may be added as tags to the active Span (method with `@Traced` annotation) by calling `addToTrace(key,value)` as seen below:
-```xml
-@Traced
+`@Traced
 public void sayHelloInBean(@NotNull @Valid HelloBean helloBean) {
     ...........
     addToTrace("Request", helloBean.toString());
-}
-```
+}`
 * [Run OpenZipkin](https://zipkin.io/pages/quickstart.html) or [Run Jaeger with Zipkin compatible endpoint](https://www.jaegertracing.io/docs/getting-started/)
 * Edit [GJEX Configuration](https://github.com/flipkart-incubator/grpc-jexpress/blob/master/runtime/src/main/resources/packaged/configuration.yml) if required to update host and port of Zipkin collector you are running.
 * Run your service via GJEX. You will be able to see traces like below:
