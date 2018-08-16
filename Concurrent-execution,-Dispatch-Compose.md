@@ -8,11 +8,11 @@ All currently executing async methods can be visualized using the Hystrix dashbo
 Methods annotated with `@ConcurrentTask(...)` can further be composed in a Dispatch-Compose manner using the [CompletableFuture] API. Methods would additionally require method signature like below:
 ```xml
 @ConcurrentTask(timeout = 300)
-public Future<T> foo(T t) {
+public Future<T> foo(V v) {
     return new AsyncResult<T>() {
         @Override
         public T invoke() {
-        .........
+        .......implement method....
         }
     }
 }
