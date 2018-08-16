@@ -1,6 +1,5 @@
 ### Concurrent Execution
-Concurrent execution is enabled by wrapping methods annotated like 
-`@ConcurrentTask(timeout = 300)` as [HystrixCommand](https://netflix.github.io/Hystrix/javadoc/com/netflix/hystrix/HystrixCommand.html). This would execute the method asynchronously and provide properties of a HystrixCommand.
+Concurrent execution is enabled by wrapping methods annotated like `@ConcurrentTask(timeout = 300)` as [HystrixCommand](https://netflix.github.io/Hystrix/javadoc/com/netflix/hystrix/HystrixCommand.html). This would execute the method asynchronously and provide properties of a HystrixCommand.
 
 All currently executing async methods can be visualized using the Hystrix dashboard available in GJEX as : http://<hostname>:9999/admin/dashboard like below:
 <img src="https://github.com/flipkart-incubator/grpc-jexpress/raw/master/docs/Hystrix-dashboard.png">
@@ -20,11 +19,10 @@ public Future<T> foo(T t) {
 ```
 Subsequently, these methods may be dispatched and composed like:
 ```xml
-    CompletableFuture<T> future1 = (CompletableFuture<T>)this.foo1();
-    CompletableFuture<T> future2 = (CompletableFuture<T>)this.foo2();
-    CompletableFuture.allOf(future1,future2).get();
+CompletableFuture<T> future1 = (CompletableFuture<T>)this.foo1();
+CompletableFuture<T> future2 = (CompletableFuture<T>)this.foo2();
+CompletableFuture.allOf(future1,future2).get();
 ```
-
 See [Full example source](https://github.com/flipkart-incubator/grpc-jexpress/blob/master/examples/src/main/java/com/flipkart/gjex/examples/helloworld/service/HelloBeanService.java) for complete example and the corresponding trace across the entire call-graph is like below:
 <img src="https://github.com/flipkart-incubator/grpc-jexpress/raw/master/docs/Tracing-with-dispatch-compose.png">
 
