@@ -3,3 +3,4 @@ Table Of Contents
 * [[Adding Health Checks]]
 * [[Validation]]
 * [[Distributed Tracing]]
+* [[Concurrent execution, Dispatch-Compose]]
