@@ -5,7 +5,7 @@ All currently executing async methods can be visualized using the Hystrix dashbo
 <img src="https://github.com/flipkart-incubator/grpc-jexpress/raw/master/docs/Hystrix-dashboard.png">
 
 ### Dispatch-Compose
-Methods annotated with `@ConcurrentTask(...)` can further be composed in a Dispatch-Compose manner using the [CompletableFuture] API. Methods would additionally require method signature like below:
+Methods annotated with `@ConcurrentTask(...)` can further be composed in a Dispatch-Compose manner using a [FutureDecorator#compose()](https://github.com/flipkart-incubator/grpc-jexpress/blob/master/core/src/main/java/com/flipkart/gjex/core/task/FutureDecorator.java) API. Methods would additionally require method signature like below:
 ```xml
 @ConcurrentTask(timeout = 300)
 public Future<T> foo(V v) {
@@ -19,9 +19,8 @@ public Future<T> foo(V v) {
 ```
 Subsequently, these methods may be dispatched and composed like:
 ```xml
-CompletableFuture<T> future1 = (CompletableFuture<T>)this.foo1();
-CompletableFuture<T> future2 = (CompletableFuture<T>)this.foo2();
-CompletableFuture.allOf(future1,future2).get();
+FutureDecorator<T> future1 = (FutureDecorator<T>)this.foo1();
+FutureDecorator<T> future2 = (FutureDecorator<T>)this.foo2();
 ```
 See [Full example source](https://github.com/flipkart-incubator/grpc-jexpress/blob/master/examples/src/main/java/com/flipkart/gjex/examples/helloworld/service/HelloBeanService.java) for complete example and the corresponding trace across the entire call-graph is like below:
 <img src="https://github.com/flipkart-incubator/grpc-jexpress/raw/master/docs/Tracing-with-dispatch-compose.png">
