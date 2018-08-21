@@ -27,9 +27,9 @@ S response = FutureDecorator.compose(future1, future2, new BiFunction<T1,T2>(){
     }
 }
 ```
-See [Full example source](https://github.com/flipkart-incubator/grpc-jexpress/blob/master/examples/src/main/java/com/flipkart/gjex/examples/helloworld/service/HelloBeanService.java) for complete example and the corresponding trace across the entire call-graph is like below:
-<img src="https://github.com/flipkart-incubator/grpc-jexpress/raw/master/docs/Tracing-with-dispatch-compose.png">
-
 ### Composing Optional and Mandatory Concurrent tasks
 
 `@ConcurrentTask(...)` annotations may additionally be marked with a 'Completion' attribute like `completion=ConcurrentTask.Completion.Optional` to indicate that a null result due to error or timeout in task execution is acceptable and the execution may proceed. The result offered to the BiFunction#apply() callback is null in such cases.
+
+See [Full example source](https://github.com/flipkart-incubator/grpc-jexpress/blob/master/examples/src/main/java/com/flipkart/gjex/examples/helloworld/service/HelloBeanService.java) for complete example and the corresponding trace across the entire call-graph is like below:
+<img src="https://github.com/flipkart-incubator/grpc-jexpress/raw/master/docs/Tracing-with-dispatch-compose.png">
