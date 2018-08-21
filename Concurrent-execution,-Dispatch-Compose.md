@@ -5,7 +5,7 @@ All currently executing async methods can be visualized using the Hystrix dashbo
 <img src="https://github.com/flipkart-incubator/grpc-jexpress/raw/master/docs/Hystrix-dashboard.png">
 
 ### Dispatch-Compose
-Methods annotated with `@ConcurrentTask(...)` can further be composed in a Dispatch-Compose manner using a [FutureDecorator#compose()](https://github.com/flipkart-incubator/grpc-jexpress/blob/master/core/src/main/java/com/flipkart/gjex/core/task/FutureDecorator.java) API. Methods would additionally require method signature like below:
+Methods annotated with `@ConcurrentTask(...)` can further be composed in a Dispatch-Compose manner using a [FutureDecorator](https://github.com/flipkart-incubator/grpc-jexpress/blob/master/core/src/main/java/com/flipkart/gjex/core/task/FutureDecorator.java) API. Methods would additionally require method signature like below:
 ```xml
 @ConcurrentTask(timeout = 300)
 public Future<T> foo(V v) {
@@ -17,10 +17,15 @@ public Future<T> foo(V v) {
     }
 }
 ```
-Subsequently, these methods may be dispatched and composed like:
+Subsequently, these methods may be dispatched and composed using one of the FutureDecorator#compose() methods like:
 ```xml
-FutureDecorator<T> future1 = (FutureDecorator<T>)this.foo1();
-FutureDecorator<T> future2 = (FutureDecorator<T>)this.foo2();
+FutureDecorator<T> future1 = (FutureDecorator<T1>)this.foo1();
+FutureDecorator<T> future2 = (FutureDecorator<T2>)this.foo2();
+S response = FutureDecorator.compose(future1, future2, new BiFunction<T1,T2>(){
+    public S apply(T1 t1, T2 t2) {
+    ... compose result from execution results T1, T2
+    }
+}
 ```
 See [Full example source](https://github.com/flipkart-incubator/grpc-jexpress/blob/master/examples/src/main/java/com/flipkart/gjex/examples/helloworld/service/HelloBeanService.java) for complete example and the corresponding trace across the entire call-graph is like below:
 <img src="https://github.com/flipkart-incubator/grpc-jexpress/raw/master/docs/Tracing-with-dispatch-compose.png">
