@@ -3,7 +3,7 @@
 Any number of Filters may be added to gRPC stub implementations using annotation like `@MethodFilters({LoggingFilter.class, AuthFilter.class})`. The filters are evaluated in the order of definition.
 
 Steps to add Filters to gRPC stubs:
-* Implement the `Filter` interface. The interface also supports lifecycle methods `init()` and `destroy()` that may be used to perform one time initialization tasks. [Sample Filter](https://github.com/flipkart-incubator/grpc-jexpress/blob/master/examples/src/main/java/com/flipkart/gjex/examples/helloworld/filter/LoggingFilter.java)
+* Implement the `Filter` interface. The interface also supports lifecycle methods `init()` and `destroy()` that may be used to perform one time initialization tasks for the Filter. See [Sample Filter].(https://github.com/flipkart-incubator/grpc-jexpress/blob/master/examples/src/main/java/com/flipkart/gjex/examples/helloworld/filter/LoggingFilter.java)
 * Implement/add to Guice module to configure the Filter. See [HelloWorldModule](https://github.com/flipkart-incubator/grpc-jexpress/blob/master/examples/src/main/java/com/flipkart/gjex/examples/helloworld/guice/HelloWorldModule.java)
 * Annotate the gRPC stub method with the Filter like : 
 ```xml
