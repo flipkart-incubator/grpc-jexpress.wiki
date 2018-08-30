@@ -31,5 +31,6 @@ RPC failed: Status{code=INTERNAL, description=Error executing mandatory Task : t
 ```
 
 **Caveat**
+
 Deadline support is effective only if API implementations use the `@ConcurrentTask()` methods for invoking network or expensive calls. This will not work if the API implementation invokes code serially i.e continues execution in the same thread.
 
