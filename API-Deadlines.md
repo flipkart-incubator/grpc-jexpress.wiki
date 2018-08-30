@@ -30,6 +30,6 @@ RPC failed: Status{code=DEADLINE_EXCEEDED, description=Deadline exceeded in serv
 RPC failed: Status{code=INTERNAL, description=Error executing mandatory Task : tracedMethod4 timed-out and no fallback available., cause=null}
 ```
 
-****Caveat
+**** Caveat
 Deadline support is effective only if API implementations use the `@ConcurrentTask()` methods for invoking network or expensive calls. This will not work if the API implementation invokes code serially i.e continues execution in the same thread.
 
