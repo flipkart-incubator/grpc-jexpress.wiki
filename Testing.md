@@ -21,4 +21,6 @@ The steps below explain how gRPC services can be tested using Postman:
 * Configure the Polyman proxy in Postman under Settings -> Proxy -> Enable "Global Proxy Configuration" -> Add localhost:8000
 * Configure the Http Header "x-polyman-root" and point it to the local location of the gRPC .proto IDL files like below:
 <img src="https://github.com/flipkart-incubator/grpc-jexpress/raw/master/docs/Postman-proto-location-header.png">
-* 
+* Execute a POST request on the sample Greeter service using JSON request data to get a JSON response message like below:
+<img src="https://github.com/flipkart-incubator/grpc-jexpress/raw/master/docs/Postman-request.png">
+<img src="https://github.com/flipkart-incubator/grpc-jexpress/raw/master/docs/Postman-response.png">
