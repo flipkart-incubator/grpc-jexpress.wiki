@@ -17,7 +17,7 @@ The choice of integration testing tools is driven by these philosophies, consist
 The steps below explain how gRPC services can be tested using Postman:
 * Fork & compile or install the [Polyman](https://github.com/flipkart-incubator/polyman) binary
 * Polyman uses [Polyglot](https://github.com/grpc-ecosystem/polyglot) under the hood. Polygot requires access to the gRPC service definition IDL .proto files. This can be configured via Http headers as explained in following steps.
-* Running the Polyman binary with no arguments brings up the proxy on localhost and port 8000
+* Run the Polyman binary with no arguments. This brings up the proxy on localhost and port 8000
 * Configure the Polyman proxy in Postman under Settings -> Proxy -> Enable "Global Proxy Configuration" -> Add localhost:8000
 * Configure the Http Header "x-polyman-root" and point it to the local location of the gRPC .proto IDL files like below:
 <img src="https://github.com/flipkart-incubator/grpc-jexpress/raw/master/docs/Postman-proto-location-header.png">
