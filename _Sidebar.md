@@ -6,4 +6,5 @@ Table Of Contents
 * [[Distributed Tracing]]
 * [[Concurrent execution, Dispatch-Compose]]
 * [[API Deadlines]]
+* [[Retrying Requests]]
 * [[Testing]]
