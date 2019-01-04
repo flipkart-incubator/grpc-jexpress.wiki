@@ -15,5 +15,5 @@ public Future<ResponseEntity> tracedMethod3(ResponseEntity entity) {
 ```
 We consider the rolling 95 percentile latency over a 10 second window to determine the actual timeout(which may be still smaller in case a deadline is present) and hedge the request i.e. fire it again and use that response instead.
 
-**Caveat**
+**Caveat:**
 This feature is currently in active development and there aren't benchmarks yet to prove reduction in tail latencies when Request hedging is enabled.
