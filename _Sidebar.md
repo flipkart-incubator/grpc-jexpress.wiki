@@ -1,4 +1,5 @@
 Table Of Contents
+* [[Distribution Binaries]]
 * [[Wiring gRPC service]]
 * [[Adding Health Checks]]
 * [[Adding Filters]]
