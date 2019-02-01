@@ -14,6 +14,10 @@ The choice of integration testing tools is driven by these philosophies, consist
 * Zero modifications to gRPC IDL or code and no additional compilation steps to support testing 
 * Preferably disconnect the testing interface(Text based protocol) from production (Binary protocol)
 
+### Testing using Envoy Reverse Proxy
+[Exposing gRPC services as JSON over Http](https://github.com/flipkart-incubator/grpc-jexpress/wiki/Exposing-gRPC-services-as-JSON-over-Http) explains how a gRPC service can be exposed as a JSON/Http API using the Envoy reverse proxy. Following this setup, a gRPC service can be tested using standard tools like Postman.
+
+### Testing using Polyman
 The steps below explain how gRPC services can be tested using Postman:
 * Fork & compile or install the [Polyman](https://github.com/flipkart-incubator/polyman) binary
 * Polyman uses [Polyglot](https://github.com/grpc-ecosystem/polyglot) under the hood. Polygot requires access to the gRPC service definition IDL .proto files. This can be configured via Http headers as explained in following steps.
