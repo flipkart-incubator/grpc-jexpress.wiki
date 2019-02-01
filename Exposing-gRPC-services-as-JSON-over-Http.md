@@ -1,7 +1,7 @@
 ### Exposing gRPC services as JSON over Http
 While GJEX supports writing gRPC services, there can be cases where the gRPC service needs to be exposed as a JSON over Http API. Few examples can be.
 * Support for testing services using JSON/Http1.x
-* Using existing JSON testing tools like Postman to validate the APIs
+* Using existing JSON testing tools like [Postman](https://www.getpostman.com/apps) to validate the APIs
 * Existing integration testing frameworks may support only JSON/Http interfaces
 * Slow moving clients of services get extra time for adoption
 * Can be used by clients built on language platforms that do not support gRPC.
