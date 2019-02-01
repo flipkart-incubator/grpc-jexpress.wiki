@@ -8,4 +8,5 @@ Table Of Contents
 * [[Concurrent execution, Dispatch-Compose]]
 * [[API Deadlines]]
 * [[Retrying Requests]]
+* [[Exposing gRPC services as JSON over Http]]
 * [[Testing]]
