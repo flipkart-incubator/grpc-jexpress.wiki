@@ -1,10 +1,10 @@
 ### Exposing gRPC services as JSON over Http
-While GJEX supports writing gRPC services, there can be cases where the gRPC service needs to be exposed as a JSON over API. Few examples can be.
+While GJEX supports writing gRPC services, there can be cases where the gRPC service needs to be exposed as a JSON over Http API. Few examples can be.
 * Support for testing services using JSON/Http1.x
 * Using existing JSON testing tools like Postman to validate the APIs
 * Existing integration testing frameworks may support only JSON/Http interfaces
 * Slow moving clients of services get extra time for adoption
-* Can be used by clients built on language platforms that does not support gRPC.
+* Can be used by clients built on language platforms that do not support gRPC.
   
 ### gRPC-JSON Transcoder
 [gRPC-JSON Transcoder](https://www.envoyproxy.io/docs/envoy/latest/configuration/http_filters/grpc_json_transcoder_filter.html?highlight=transcoding) is an out of the box solution that can expose a gRPC service as a RESTful JSON API. 
