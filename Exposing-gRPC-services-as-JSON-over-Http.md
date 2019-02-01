@@ -1,20 +1,19 @@
-### jExpress Over HTTP JSON
-jExpress is Grpc Java Express. But there can be cases when you want to expose your gRPC server over HTTP JSON API. Few examples can be.
+### Exposing gRPC services as JSON over Http
+While GJEX supports writing gRPC services, there can be cases where the gRPC service needs to be exposed as a JSON over API. Few examples can be.
 * Support for testing services using JSON/Http1.x
-* Existing integration testing framework can be required.
-* Existing Postman can be used to validate the APIs.
-* Slow moving clients can get extra buffer for adoption.
-* This can be used for the clients if their language is not supported for gRPC.
+* Using existing JSON testing tools like Postman to validate the APIs
+* Existing integration testing frameworks may support only JSON/Http interfaces
+* Slow moving clients of services get extra time for adoption
+* Can be used by clients built on language platforms that does not support gRPC.
   
 ### gRPC-JSON Transcoder
-[gRPC-JSON Transcoder](https://www.envoyproxy.io/docs/envoy/latest/configuration/http_filters/grpc_json_transcoder_filter.html?highlight=transcoding) is an out of the box solution with which one can expose its gRPC server over RESTful JSON API. 
+[gRPC-JSON Transcoder](https://www.envoyproxy.io/docs/envoy/latest/configuration/http_filters/grpc_json_transcoder_filter.html?highlight=transcoding) is an out of the box solution that can expose a gRPC service as a RESTful JSON API. 
 
 #### How it works
-Envoy proxy acts as a reverse proxy for the jExpress. There is one filter in envoy proxy which allows a RESTful JSON API client to send requests to Envoy over HTTP and get proxied to a gRPC service.
+Envoy proxy acts as a reverse proxy for the gRPC service. It can be configured as a filter in Envoy proxy which allows a RESTful JSON API client to send requests to Envoy over HTTP and get proxied to a gRPC service.
 
-#### Steps to achive this.
-Let's take UserService example and see how it can be exposed via proxy method. 
-Complete working example can be found with [grpc-jexpress-template](https://github.com/flipkart-incubator/grpc-jexpress-template). 
+#### Steps to achieve this
+Complete working example of a sample UserService is available : [grpc-jexpress-template](https://github.com/flipkart-incubator/grpc-jexpress-template). 
 
 Step 1: The HTTP mapping for the gRPC service has to be defined by custom options.
 ```xml 
@@ -47,7 +46,7 @@ and
        };
 ```
 
-is the extra information added. Here get or post specifies the HTTP request method. The value of get or post corresponds to the request URL. Inside the URL we see a path variable called id. This path variable is automatically mapped to a field with the same name in the input operation. In this example it will be GetRequest.id.
+is the extra information added. Here get or post specifies the HTTP request method. The value of get or post corresponds to the request URL. Inside the URL there is a path variable called id. This path variable is automatically mapped to a field with the same name in the input operation. In this example it will be GetRequest.id.
 
 Step 2: Generate proto descriptor set.
 
@@ -56,7 +55,7 @@ Step 2: Generate proto descriptor set.
 
 ```
 
-Step 3: Run envory proxy pointing to the proto descriptor set.
+Step 3: Run Envoy proxy pointing to the proto descriptor set.
 ```xml
     sudo docker run -it --rm --name envoy -p 51051:51051 -p 9901:9901 -v "$(pwd)/sample_service_definition.pb:/tmp/sample_proto_descriptor_set.pb:ro" -v "$(pwd)/envoy.yml:/etc/envoy/envoy.yaml:ro" envoyproxy/envoy
 ```
