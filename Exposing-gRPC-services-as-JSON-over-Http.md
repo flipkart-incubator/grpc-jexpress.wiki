@@ -58,7 +58,8 @@ We have tested with protoc-3.5.1-osx-x86_64.zip. Optionally we have added in pat
 
 ```
 
-Step 3: Run Envoy proxy pointing to the proto descriptor set.
+Step 3: Run Envoy proxy pointing to the proto descriptor set using Docker.
+To install docker please follow this[https://docs.docker.com/v17.12/docker-for-mac/install/] link.
 ```xml
     sudo docker run -it --rm --name envoy -p 51051:51051 -p 9901:9901 -v "$(pwd)/sample_service_definition.pb:/tmp/sample_proto_descriptor_set.pb:ro" -v "$(pwd)/envoy.yml:/etc/envoy/envoy.yaml:ro" envoyproxy/envoy
 ```
