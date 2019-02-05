@@ -48,7 +48,10 @@ and
 
 is the extra information added. Here get or post specifies the HTTP request method. The value of get or post corresponds to the request URL. Inside the URL there is a path variable called id. This path variable is automatically mapped to a field with the same name in the input operation. In this example it will be GetRequest.id.
 
-Step 2: Generate proto descriptor set.
+Step 2: Generate a proto descriptor set using protoc command.
+If get protoc (if not already available), download stable protobuf compiler.
+https://github.com/protocolbuffers/protobuf/releases?after=v3.6.0
+We have tested with protoc-3.5.1-osx-x86_64.zip. Optionally we have added in path so that this command is available everywhere.
 
 ```xml
     protoc -I.  -I${proto_dependencies} -Isrc/main/proto --include_imports  --include_source_info  --descriptor_set_out=sample_proto_descriptor_set.pb  src/main/proto/userservice.proto
