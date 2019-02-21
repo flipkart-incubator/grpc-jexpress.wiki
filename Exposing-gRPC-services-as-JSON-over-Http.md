@@ -13,7 +13,7 @@ While GJEX supports writing gRPC services, there can be cases where the gRPC ser
 Envoy proxy acts as a reverse proxy for the gRPC service. It can be configured as a filter in Envoy proxy which allows a RESTful JSON API client to send requests to Envoy over HTTP and get proxied to a gRPC service.
 
 #### Steps to achieve this
-Complete working example of a sample UserService is available : [grpc-jexpress-template](https://github.com/flipkart-incubator/grpc-jexpress-template). 
+Complete working example of a sample UserService is available : [grpc-jexpress-template](https://github.com/flipkart-incubator/grpc-jexpress/tree/master/grpc-jexpress-template). 
 
 Step 1: The HTTP mapping for the gRPC service has to be defined by custom options.
 ```xml 
