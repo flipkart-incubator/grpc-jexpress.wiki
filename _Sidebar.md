@@ -2,6 +2,7 @@ Table Of Contents
 * [[Distribution Binaries]]
 * [[Wiring gRPC service]]
 * [[Health Checks]]
+* [[Custom Web Resources]]
 * [[Adding Filters]]
 * [[Validation]]
 * [[Distributed Tracing]]
