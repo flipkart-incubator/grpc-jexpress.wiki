@@ -20,3 +20,14 @@ The [AuthFilter](https://github.com/flipkart-incubator/grpc-jexpress/blob/master
 
 ### Payload processing Filters
 The [LoggingFilter](https://github.com/flipkart-incubator/grpc-jexpress/blob/master/examples/src/main/java/com/flipkart/gjex/examples/helloworld/filter/LoggingFilter.java) is an example `Filter` implementation that simply processes the request and response gRPC payloads.
+
+### Headers forwarding in Filters
+Filter implementations can also optionally specify gRPC headers(identified by their keys) to be forwarded to service implementations. This is done by implementing the Filter callback method: 
+
+```xml
+public Metadata.Key[] getForwardHeaderKeys() {
+    return new  Metadata.Key[] {AUTH_KEY};
+}
+```
+See [AuthFilter](https://github.com/flipkart-incubator/grpc-jexpress/blob/master/examples/src/main/java/com/flipkart/gjex/examples/helloworld/filter/AuthFilter.java) for example.
+Headers forwarded by filters can be accessed anywhere in the service implementation using the `ApplicationHeaders` like so : `ApplicationHeaders.getHeaders()`. See [GreeterService](https://github.com/flipkart-incubator/grpc-jexpress/blob/master/examples/src/main/java/com/flipkart/gjex/examples/helloworld/service/GreeterService.java) for sample access in a gRPC service and [HelloBeanService](https://github.com/flipkart-incubator/grpc-jexpress/blob/master/examples/src/main/java/com/flipkart/gjex/examples/helloworld/service/HelloBeanService.java) for use in arbitrary code within the service implementation classes.
