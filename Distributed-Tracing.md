@@ -29,7 +29,7 @@ And in Jaeger as below (see Span with "Request" Tag):
 <img src="https://github.com/flipkart-incubator/grpc-jexpress/raw/master/docs/Tracing-sample-Jaeger-with-tags.png">
 
 ### Modifying Tracing configuration at runtime
-Tracing sampling can be modified on a running GJEX instance using the admin Http/1 API. For e.g. an API request like so:
+Tracing sampling can be modified on a running GJEX instance using the admin Http/1 API. For e.g. an API request to `http://<hostname?:9998/tracingconfig` like so:
 
 ```xml
 {
@@ -39,4 +39,5 @@ Tracing sampling can be modified on a running GJEX instance using the admin Http
 }
 ```
 turns on tracing for the sayHello() gRPC method of the sample Greeter service. Setting the "samplingRate" to 0.0f turns off tracing for this component.
+
 Note that configurations modified this way are not persisted and therefore do not survive GJEX instance restarts.
